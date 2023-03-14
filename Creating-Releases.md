@@ -2,7 +2,7 @@
 
 It's assumed you're working on a fork of this repository with git remotes upstream (this repository) and origin (the fork).
 
-# Prior to tag
+# Creating the release commit
 
 Create a release branch, e.g. release/3.x
 
@@ -20,23 +20,16 @@ Pin the floating dependencies to current stable version
 * "edu.umn.nlpie:mtap" in ``java/build.gradle``
 * "biomedicus_client" in ``pyproject.toml``
 
-Commit changes.
-
-Tag commit with the release tag. Push both branch and tag to GitHub (This is necessary in order for the build to pick up the correct version #s for artifacts and for the pinned version of biomedicus_client in biomedicus to match the version that gets built).
-
-```bash
-git tag ${VERSION:?}
-git push --atomic origin release/${VERSION:?} ${VERSION:?}
-```
-
-Pull request and merge this release branch.
-
-# Tag
-
-After switching back to main branch and syncing, create a signed tag and push this upstream.
+Create a signed commit and tag. Push both branch and tag to GitHub (This is necessary in order for the build to pick up the correct version #s for artifacts and for the pinned version of biomedicus_client in biomedicus to match the version that gets built).
 
 ```bash
 git tag -a -s ${VERSION:?} -m "Release Message"
+git push --atomic origin release/${VERSION:?} ${VERSION:?}
+```
+
+Pull request and **rebase** merge this onto the main branch. Push the tag to the upstream remote.
+
+```bash
 git push upstream ${VERSION:?}
 ```
 
@@ -53,9 +46,4 @@ twine upload dist/*
 
 # Post-release
 
-Create a pull request that re-floats (uses stable version as lower bound):
-* "mtap" in ``biomedicus_client/pyproject.toml``
-* "edu.umn.nlpie:mtap" in ``java/build.gradle``
-* "biomedicus_client" in ``pyproject.toml``
-
-Draft a GitHub release for the release tag which documents any relevant changes.
+Draft a GitHub release for the release tag which documents any relevant changes. Update any necessary documentation on the gh-pages branch website.
