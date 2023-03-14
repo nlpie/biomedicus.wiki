@@ -34,9 +34,12 @@ python -m build -s -w .
 twine check dist/*
 twine upload dist/*
 ```
+
 # Post-release
 
 Create a pull request that re-floats (uses stable version as lower bound):
 * "mtap" in ``biomedicus_client/pyproject.toml``
 * "edu.umn.nlpie:mtap" in ``java/build.gradle``
 * "biomedicus_client" in ``pyproject.toml``
+
+Draft a GitHub release for the release tag which documents any relevant changes.
