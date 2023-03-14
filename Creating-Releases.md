@@ -1,6 +1,6 @@
 # Pre-requisites
 
-It's assumed you're working on a fork of this repository with git remotes upstream (this repository) and origin (the fork).
+It's assumed you're working on a fork of this repository with git remotes upstream (this repository) and origin (the fork). It's assumed you have commit signing working (https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
 
 # Creating the release commit
 
