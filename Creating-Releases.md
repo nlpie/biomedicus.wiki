@@ -23,14 +23,19 @@ Pin the floating dependencies to current stable version
 Create a signed commit and tag. Push both branch and tag to GitHub (This is necessary in order for the build to pick up the correct version #s for artifacts and for the pinned version of biomedicus_client in biomedicus to match the version that gets built).
 
 ```bash
-git tag -a -s ${VERSION:?} -m "Release Message"
-git push --atomic origin release/${VERSION:?} ${VERSION:?}
+git commit -S -m "Release ${VERSION#v}"
+git tag ${VERSION}"
+git push --atomic origin release/${VERSION} ${VERSION}
 ```
 
-Pull request and **rebase** merge this onto the main branch. Push the tag to the upstream remote.
+Create pull request and merge this onto the main branch. Switch back to the main branch, sync, delete existing tag, create new signed tag on the merged commit, and push this tag to the upstream remote.
 
 ```bash
-git push upstream ${VERSION:?}
+git checkout main
+git pull upstream main
+git tag -d ${VERSION}
+git tag -s ${VERSION}
+git push upstream ${VERSION}
 ```
 
 # Push to PyPI
