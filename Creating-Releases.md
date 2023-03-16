@@ -18,7 +18,7 @@ Version bump the [tools.setuptools_scm] fallback_version to the new release vers
 Pin the floating dependencies to current stable version
 * "mtap" in ``biomedicus_client/pyproject.toml``
 * "edu.umn.nlpie:mtap" in ``java/build.gradle``
-* "biomedicus_client" in ``pyproject.toml``
+* "biomedicus_client" in ``pyproject.toml`` (The new version we're releasing right now).
 
 Push branch to GitHub.
 
