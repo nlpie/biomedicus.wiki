@@ -4,7 +4,7 @@ It's assumed you're working on a fork of this repository with git remotes upstre
 
 # Creating the release commit
 
-Create a release branch, e.g. release/3.x
+Create a release branch, e.g. release/3.x. It is important to name the branch "release/VERSION" because this specific format is configured in the CI to build biomedicus_client with the (fake) release version, the CI checks will fail otherwise due to not having access to the pinned unreleased version of biomedicus_client.
 
 ```bash
 export VERSION=v3.y.z
@@ -20,21 +20,19 @@ Pin the floating dependencies to current stable version
 * "edu.umn.nlpie:mtap" in ``java/build.gradle``
 * "biomedicus_client" in ``pyproject.toml``
 
-Create a signed commit and tag. Push both branch and tag to GitHub (This is necessary in order for the build to pick up the correct version #s for artifacts and for the pinned version of biomedicus_client in biomedicus to match the version that gets built).
+Push branch to GitHub.
 
 ```bash
 git commit -S -m "Release ${VERSION#v}"
-git tag ${VERSION}"
-git push --atomic origin release/${VERSION} ${VERSION}
+git push origin release/${VERSION}
 ```
 
-Create pull request and merge this onto the main branch. Switch back to the main branch, sync, delete existing tag, create new signed tag on the merged commit, and push this tag to the upstream remote.
+Create pull request and merge this onto the main branch. Switch back to the main branch, sync, create new signed tag on the merged commit, and push this tag to the upstream remote.
 
 ```bash
 git checkout main
 git pull upstream main
-git tag -d ${VERSION}
-git tag -s ${VERSION}
+git tag -as ${VERSION} -m "Release ${VERSION#v}"
 git push upstream ${VERSION}
 ```
 
