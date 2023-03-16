@@ -1,1 +1,1 @@
-Welcome to the biomedicus3 wiki!
+The GitHub wiki is mostly used for developer-specific documentation. For general purpose documentation see the [Documentation Website](https://nlpie.github.io/biomedicus/).
