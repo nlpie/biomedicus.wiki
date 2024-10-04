@@ -31,9 +31,9 @@ Create pull request and merge this onto the main branch. Switch back to the main
 
 ```bash
 git checkout main
-git pull upstream main
+git pull
 git tag -as ${VERSION} -m "Release ${VERSION#v}"
-git push upstream ${VERSION}
+git push origin ${VERSION}
 ```
 
 # Push to PyPI
