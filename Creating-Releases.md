@@ -24,7 +24,7 @@ Push branch to GitHub.
 
 ```bash
 git commit -S -m "Release ${VERSION#v}"
-git push origin release/${VERSION}
+git push -u origin release/${VERSION}
 ```
 
 Create pull request and merge this onto the main branch. Switch back to the main branch, sync, create new signed tag on the merged commit, and push this tag to the upstream remote.
