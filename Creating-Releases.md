@@ -4,7 +4,7 @@ It's assumed you have commit signing working (https://docs.github.com/en/authent
 
 # Creating the release commit
 
-Create a release branch, e.g. release/3.x. It is important to name the branch "release/VERSION" because this specific format is configured in the CI to build biomedicus_client with the (fake) release version, the CI checks will fail otherwise due to not having access to the pinned unreleased version of biomedicus_client.
+Create a release branch, e.g. release/3.x. It is important to name the branch "release/VERSION" because this specific format is configured in the CI to build biomedicus_client with the (future) release version, the CI checks will fail otherwise due to not having access to the unreleased version of biomedicus_client that will be specified in biomedicus.
 
 ```bash
 export VERSION=v3.y.z
